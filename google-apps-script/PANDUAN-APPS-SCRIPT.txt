@@ -1,0 +1,45 @@
+WEBSITE PT PRIMA ARMADA SAMUDRA LEWAT GOOGLE APPS SCRIPT
+(bisa dilihat semua orang yang punya link)
+=========================================================
+
+Yang dibutuhkan
+- website-pas.html  : seluruh website dalam 1 file (halaman, gambar, bahasa ID/EN/中文)
+- Website-Lihat.gs  : script pendek yang membaca file itu dari Google Drive
+
+A. SIMPAN FILE WEBSITE DI GOOGLE DRIVE
+1. Buat folder di Google Drive, mis. "Website PAS".
+2. Unggah website-pas.html ke folder itu.
+3. Buka folder, salin ID-nya dari alamat browser:
+   https://drive.google.com/drive/folders/  >>> ID ADA DI SINI <<<
+   (Bila folder ada di akun Google lain: bagikan folder itu ke akun tempat script dibuat, minimal "Viewer".)
+
+B. BUAT SCRIPT
+1. Buka https://script.google.com > New project. Beri nama, mis. "Website PAS".
+2. Hapus isi Code.gs, tempel seluruh isi Website-Lihat.gs.
+3. Ganti ISI_ID_FOLDER_DRIVE dengan ID folder dari langkah A.3. Simpan.
+4. Pilih fungsi "cekFile" lalu klik Run. Izinkan akses Google Drive.
+   Log harus menampilkan: Dipakai: website-pas.html (13 MB) ...
+
+C. TERBITKAN (DEPLOY)
+1. Deploy > New deployment > pilih jenis "Web app".
+2. Execute as: Me (akun Anda)
+   Who has access: Anyone   <-- agar semua yang punya link bisa melihat tanpa login Google
+3. Deploy. Salin "Web app URL" (berakhiran /exec). Itulah link website yang dibagikan.
+
+D. GANTI KE VERSI BARU
+- Folder Drive: https://drive.google.com/drive/folders/1khdb6O2kOL_n1UyspXRX6GI3sVmrPsqd (ID sudah terisi di script).
+- Website disimpan sebagai beberapa potongan (batas unggah ±7 MB per file), mis.
+  website-pas-2026-12-18-bagian-1-dari-3.html s/d bagian-3-dari-3.html
+- Versi baru = set potongan baru dengan tanggal baru. Script menyambung set LENGKAP yang paling baru.
+  Link /exec tidak berubah, script tidak perlu disalin ulang, tidak perlu deploy ulang.
+- Set lama boleh dihapus dari folder kapan saja (berguna sebagai cadangan untuk kembali ke versi lama).
+- Memotong file: python3 tools/buat-satu-file.py . website-pas.html lalu bagi jadi potongan < 6 MB.
+
+CATATAN
+- File berukuran ±13 MB: pembukaan pertama bisa beberapa detik.
+- Untuk akun Google biasa (bukan Google Workspace), Google bisa menampilkan baris kecil
+  "This application was created by a Google Apps Script user" di bagian atas. Itu bawaan Google.
+- Pindah halaman dan ganti bahasa berjalan di dalam halaman yang sama; alamat yang dibagikan tetap link /exec.
+- Mode Edit/admin tetap bisa dipakai (Alt+Shift+L), tetapi perubahan hanya tersimpan di browser yang dipakai.
+  Untuk mengubah isi website bagi semua orang: edit, Unduh website, buat ulang file satu-HTML, lalu unggah ke folder.
+- Membuat ulang website-pas.html dari folder website: python3 tools/buat-satu-file.py . website-pas.html
