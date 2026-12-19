@@ -1,0 +1,6 @@
+# PT Prima Armada Samudra
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://pasindonesia.com/sitemap.xml
